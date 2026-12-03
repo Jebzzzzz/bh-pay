@@ -1,0 +1,4 @@
+-- BH-Pay Local Development Seed Data
+-- Placeholder file created during initial repository folder setup.
+-- Add deterministic local development seed data (sample rooms, boarders,
+-- billing cycles, and payment channels) under a tracked Phase 1 GitHub Issue.

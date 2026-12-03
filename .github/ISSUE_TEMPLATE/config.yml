@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & PM Hub
+    url: https://github.com/Jebzzzzz/bh-pay/blob/development/docs/README.md
+    about: Browse the BH-Pay solo Project Management handbook, ADRs, and architecture guides.
+  - name: Milestone-Based Workflow Guide
+    url: https://github.com/Jebzzzzz/bh-pay/blob/development/docs/pm/WORKFLOW.md
+    about: Review branching rules (main <- development <- milestone/* <- issue-N), commits, and self-review steps.

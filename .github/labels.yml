@@ -1,0 +1,119 @@
+# BH-Pay GitHub Labels Taxonomy
+# Reference file for configuring repository labels (see docs/pm/GITHUB_PROJECT_SETUP.md).
+
+# --- Issue Types ---
+- name: "type:epic"
+  color: "5319E7"
+  description: "Multi-issue Milestone / Phase deliverable mapped to a milestone/* branch"
+
+- name: "type:feature"
+  color: "0F766E"
+  description: "New user-facing capability or functional requirement"
+
+- name: "type:bug"
+  color: "DC2626"
+  description: "Defect, calculation discrepancy, or unexpected behavior"
+
+- name: "type:task"
+  color: "0284C7"
+  description: "Setup, migration, refactor, test coverage, or engineering chore"
+
+- name: "type:decision"
+  color: "7C3AED"
+  description: "Open policy or architectural decision (paired with an ADR in docs/adr/)"
+
+- name: "type:docs"
+  color: "475569"
+  description: "Documentation, runbooks, or PM governance updates"
+
+# --- Priority ---
+- name: "priority:p0"
+  color: "991B1B"
+  description: "Critical — financial inaccuracy, security breach, or total blocker"
+
+- name: "priority:p1"
+  color: "EA580C"
+  description: "High — essential for active milestone completion"
+
+- name: "priority:p2"
+  color: "CA8A04"
+  description: "Medium — standard planned work"
+
+- name: "priority:p3"
+  color: "64748B"
+  description: "Low — nice-to-have or deferrable enhancement"
+
+# --- Roadmap Phases ---
+- name: "phase:0-governance"
+  color: "CCFBF1"
+  description: "Phase 0 — PM setup and README Section 12 decisions"
+
+- name: "phase:1-foundation"
+  color: "99F6E4"
+  description: "Phase 1 — Foundation, Auth, RBAC, PINs, Migrations & Audit Logs"
+
+- name: "phase:2-rooms-boarders"
+  color: "5EEAD4"
+  description: "Phase 2 — Rooms, Boarders, Occupancy History & 90-Day Expiry"
+
+- name: "phase:3-billing"
+  color: "2DD4BF"
+  description: "Phase 3 — Billing Engine, Splitters, Proration, Carry-Forward & Late Fees"
+
+- name: "phase:4-boarder-portal"
+  color: "14B8A6"
+  description: "Phase 4 — Mobile-First Boarder Portal & Read-Only Offline Viewing"
+
+- name: "phase:5-verification-receipts"
+  color: "0D9488"
+  description: "Phase 5 — Payment Verification, Overpayments, Reversals & PDF Receipts"
+
+- name: "phase:6-hardening-launch"
+  color: "115E59"
+  description: "Phase 6 — Full Security/Concurrency Testing, Backups & Vercel Launch"
+
+# --- Functional Areas ---
+- name: "area:boarder-portal"
+  color: "DBEAFE"
+  description: "Boarder mobile-first portal UI and flows"
+
+- name: "area:admin"
+  color: "E0E7FF"
+  description: "Owner, Administrator, and Collector dashboards"
+
+- name: "area:billing"
+  color: "FEF3C7"
+  description: "Billing cycles, split methods, proration, rounding, late fees"
+
+- name: "area:payments"
+  color: "DCFCE7"
+  description: "Payment submissions, verification, overpayments, reversals, PDF receipts"
+
+- name: "area:security-rbac"
+  color: "FEE2E2"
+  description: "Authentication, PIN rate limiting, RBAC guards, RLS, signed storage URLs"
+
+- name: "area:database"
+  color: "F1F5F9"
+  description: "PostgreSQL schema, migrations, sequences, transactions, seed data"
+
+- name: "area:docs"
+  color: "E2E8F0"
+  description: "Documentation, ADRs, and PM templates"
+
+# --- Risk & Status ---
+- name: "risk:financial"
+  color: "B91C1C"
+  description: "Touches money math, ledgers, receipts, or financial immutability"
+
+- name: "risk:security"
+  color: "9A3412"
+  description: "Touches auth, credentials, access control, or private payment proofs"
+
+- name: "status:blocked"
+  color: "1E293B"
+  description: "Blocked by another issue or unresolved external dependency"
+
+- name: "status:needs-decision"
+  color: "6D28D9"
+  description: "Requires an ADR decision before implementation can begin"

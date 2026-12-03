@@ -1,0 +1,75 @@
+name: Epic (Milestone Phase)
+description: Track a multi-issue Milestone / Phase deliverable mapped to a milestone/* branch.
+title: "[EPIC] Phase X: "
+labels:
+  - "type:epic"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for high-level Phase / Milestone deliverables. Each Epic corresponds to a GitHub Milestone and a dedicated `milestone/phase-<x>-<slug>` branch cut from `development`.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap Phase / Milestone
+      description: Select the roadmap phase this Epic represents.
+      options:
+        - "Phase 0 — Governance & Decisions"
+        - "Phase 1 — Foundation & Security"
+        - "Phase 2 — Rooms & Boarders"
+        - "Phase 3 — Billing Engine"
+        - "Phase 4 — Boarder Portal"
+        - "Phase 5 — Verification, Receipts & Notifications"
+        - "Phase 6 — Hardening & Launch"
+    validations:
+      required: true
+
+  - type: input
+    id: milestone_branch
+    attributes:
+      label: Milestone Branch Name
+      description: Branch cut from `development` where all child issue PRs will merge.
+      placeholder: "milestone/phase-1-foundation"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective & Scope
+      description: Summarize what this milestone delivers, what is in scope, and what is explicitly out of scope.
+      placeholder: |
+        ### Goal
+        ...
+
+        ### In Scope
+        - ...
+
+        ### Out of Scope
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: child_issues
+    attributes:
+      label: Child Issues
+      description: List child issues under this milestone as they are created (`- [ ] #<number> — <title>`).
+      value: |
+        - [ ] # —
+    validations:
+      required: false
+
+  - type: textarea
+    id: exit_criteria
+    attributes:
+      label: Milestone Exit Criteria
+      description: Conditions that must be met before opening the Milestone PR (`milestone/*` -> `development`).
+      value: |
+        - [ ] All child issues merged into the milestone branch and closed
+        - [ ] Blocking ADRs / implementation decisions finalized in `docs/adr/`
+        - [ ] Unit, integration, and security tests passing
+        - [ ] Documentation and `CHANGELOG.md` (`[Unreleased]`) updated
+    validations:
+      required: true

@@ -1,0 +1,70 @@
+name: Decision / ADR
+description: Resolve an open policy, business rule, or architecture decision and record it in docs/adr/.
+title: "[DECISION] ADR-XXXX: "
+labels:
+  - "type:decision"
+  - "status:needs-decision"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to resolve items in **README Section 12 (Outstanding Implementation Decisions)** or any significant technical/policy decision. Closing this issue requires committing the finalized ADR under `docs/adr/`.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap Phase / Milestone
+      options:
+        - "Phase 0 — Governance & Decisions"
+        - "Phase 1 — Foundation & Security"
+        - "Phase 2 — Rooms & Boarders"
+        - "Phase 3 — Billing Engine"
+        - "Phase 4 — Boarder Portal"
+        - "Phase 5 — Verification, Receipts & Notifications"
+        - "Phase 6 — Hardening & Launch"
+    validations:
+      required: true
+
+  - type: input
+    id: target_adr
+    attributes:
+      label: Target ADR File Path
+      description: Path of the Architecture Decision Record that will document the final choice.
+      placeholder: "docs/adr/0001-role-permission-matrix.md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision Question & Context
+      description: State the exact ambiguity or policy question and which features/issues are blocked by it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options Considered
+      value: |
+        ### Option A
+        - **Pros:**
+        - **Cons:**
+
+        ### Option B
+        - **Pros:**
+        - **Cons:**
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Final Decision & Follow-Up Actions
+      description: Fill in once decided; copy the finalized record into the ADR file and update `docs/adr/README.md` and `README.md` Section 12.
+      value: |
+        - [ ] ADR file written using `docs/adr/0000-template.md`
+        - [ ] `docs/adr/README.md` status updated to `Accepted`
+        - [ ] Corresponding checkbox in `README.md` Section 12 checked off (if applicable)
+    validations:
+      required: false

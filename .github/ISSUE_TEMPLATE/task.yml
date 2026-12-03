@@ -1,0 +1,74 @@
+name: Technical Task / Chore
+description: Track setup, database migrations, refactoring, tests, security hardening, or documentation work.
+title: "[TASK] "
+labels:
+  - "type:task"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for non-feature engineering tasks (project scaffolding, SQL migrations, CI workflows, refactors, test suites, or docs).
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap Phase / Milestone
+      options:
+        - "Phase 0 — Governance & Decisions"
+        - "Phase 1 — Foundation & Security"
+        - "Phase 2 — Rooms & Boarders"
+        - "Phase 3 — Billing Engine"
+        - "Phase 4 — Boarder Portal"
+        - "Phase 5 — Verification, Receipts & Notifications"
+        - "Phase 6 — Hardening & Launch"
+    validations:
+      required: true
+
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Parent Epic & Target Milestone Branch
+      placeholder: "Epic #1 | Branch: milestone/phase-1-foundation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Task Category
+      options:
+        - "Project Setup / Configuration"
+        - "Database Migration / RLS / RPC"
+        - "Refactor / Tech Debt"
+        - "Automated Testing"
+        - "Security / Backup / Ops"
+        - "Documentation / PM Governance"
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective & Background
+      description: Explain what needs to be done and why it is needed for this milestone.
+    validations:
+      required: true
+
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Implementation Checklist
+      value: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Criteria
+      description: Commands, checks, or tests that prove the task is complete.
+      placeholder: "e.g., `pnpm build` passes, migration applies cleanly on local Supabase, unit tests pass."
+    validations:
+      required: true

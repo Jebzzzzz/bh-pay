@@ -1,0 +1,94 @@
+name: Feature (User Story)
+description: Propose and track a user-facing feature or functional requirement tied to a Milestone.
+title: "[FEAT] "
+labels:
+  - "type:feature"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every feature must belong to a Milestone / Parent Epic and meet the **Definition of Ready** (`docs/pm/DEFINITION_OF_DONE.md`) before moving to `In Progress`.
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap Phase / Milestone
+      options:
+        - "Phase 1 — Foundation & Security"
+        - "Phase 2 — Rooms & Boarders"
+        - "Phase 3 — Billing Engine"
+        - "Phase 4 — Boarder Portal"
+        - "Phase 5 — Verification, Receipts & Notifications"
+        - "Phase 6 — Hardening & Launch"
+    validations:
+      required: true
+
+  - type: input
+    id: parent_epic
+    attributes:
+      label: Parent Epic & Target Milestone Branch
+      description: Reference the parent Epic issue and the milestone branch this issue will merge into.
+      placeholder: "Epic #1 | Branch: milestone/phase-1-foundation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Functional Area
+      options:
+        - "Boarder Portal (Mobile-First)"
+        - "Admin / Collector Dashboard"
+        - "Billing Engine & Calculations"
+        - "Payments, Overpayments & Receipts"
+        - "Authentication & RBAC"
+        - "Database, Migrations & RLS"
+        - "Offline Viewing (Read-Only)"
+        - "Documentation & PM"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story & Context
+      description: Describe who needs this feature, what it does, and why it matters.
+      placeholder: |
+        **As a** [Boarder / Owner / Administrator / Collector],
+        **I want** [action or capability],
+        **So that** [business outcome].
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete, testable conditions required for this issue to be considered done.
+      value: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] Server-side validation and authorization are enforced
+        - [ ] Tests cover happy path and edge cases
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: financial_security_impact
+    attributes:
+      label: BH-Pay Financial & Security Impact
+      description: Check every invariant that applies to this feature (see README Section 13).
+      options:
+        - label: Touches monetary calculations (must run server/DB-side with exact centavo precision — never floating-point)
+        - label: Modifies financial or occupancy state (must write append-only `audit_logs`)
+        - label: Requires database transaction + row-level locking (`SELECT ... FOR UPDATE`)
+        - label: Requires server-enforced RBAC / Supabase RLS / signed storage URL checks
+        - label: Preserves historical immutability (archival/deactivation only — no destructive deletes)
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies & Related ADRs
+      description: List blocking issues or ADRs in `docs/adr/` that must be resolved first.
+      placeholder: "Depends on #... | Related ADR: docs/adr/0001-..."
+    validations:
+      required: false

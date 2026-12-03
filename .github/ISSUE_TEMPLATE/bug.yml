@@ -1,0 +1,87 @@
+name: Bug Report
+description: Report a defect, calculation mismatch, security issue, or unexpected behavior.
+title: "[BUG] "
+labels:
+  - "type:bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to log any bug before writing a fix. Every bug fix PR must link to this issue.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity / Priority
+      options:
+        - "P0 — Critical (Financial inaccuracy, data loss, or security breach)"
+        - "P1 — High (Core workflow broken, no workaround)"
+        - "P2 — Medium (Functional issue with workaround)"
+        - "P3 — Low (Cosmetic or minor UX issue)"
+    validations:
+      required: true
+
+  - type: input
+    id: milestone_ref
+    attributes:
+      label: Milestone / Parent Epic & Target Branch
+      description: Specify the active milestone branch (or `main` if an urgent production hotfix).
+      placeholder: "Epic #1 | Target: milestone/phase-1-foundation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - "Boarder Portal"
+        - "Admin / Collector Dashboard"
+        - "Billing Engine & Calculations"
+        - "Payments & Receipts"
+        - "Authentication & RBAC"
+        - "Database, Migrations & RLS"
+        - "Offline Viewing"
+        - "CI / Tooling / Docs"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click '...'
+        3. Submit '...'
+        4. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      placeholder: |
+        **Expected:** ...
+        **Actual:** ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: risk_flags
+    attributes:
+      label: Financial / Data Integrity Risk
+      options:
+        - label: Affects financial totals, bill splits, rounding, or receipt numbering (`risk:financial`)
+        - label: Affects authentication, PIN rate limiting, RBAC, RLS, or payment proof privacy (`risk:security`)
+        - label: Requires a corrective database migration or data reconciliation
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Regression Test Plan
+      description: How will the fix be verified so this bug cannot recur?
+      placeholder: "Add unit/integration test in `src/tests/...` covering ..."
+    validations:
+      required: true
